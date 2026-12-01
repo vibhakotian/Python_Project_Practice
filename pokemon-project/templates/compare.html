@@ -1,66 +1,97 @@
+
 {% extends "base.html" %}
 {% block content %}
-<h1>Compare Pokemon</h1>
-<form action="/compare" method="POST">
-    <input type="text" name="pokemon1" placeholder="First Pokemon" required>
-    <input type="text" name="pokemon2" placeholder="Second Pokemon" required>
-    <button type="submit"> Compare </button>
-</form>
-{% if result %}
-<h1>{{result.pokemon1}} vs {{result.pokemon2}}</h1>
-<table class="table table-bordered table-striped text-center">
-    <thead>
-    <tr> 
-        <th>
-            Stats
-        </th>
-        
-            <th>
-                {{result.pokemon1}}
-            </th>
-            <th>
-                {{result.pokemon2}}
-            </th>
-            <th>
-                Winner
-            </th>
-        
-    </tr>
-    </thead>
-    <tbody>
-    {% for stat,values in result.stats.items() %}
-    <tr>
-        <td>
-            
-            {{stat}}
-        </td>
-        <td>
-            {{values.value1}}
-        </td>
-        <td>
-            {{values.value2}}
-        </td>
-        <td>
-            {{values.winner}}
-        </td>
-    </tr>
-    {% endfor %}
-    <tr>
-        <th>
-            Total
-        </th>
-        <td>
-            {{result.total1}}
-        </td>
-        <td>
-            {{result.total2}}
-        </td>
-        <td>
-            {{result.overall_winner}}
-        </td>
-        
-    </tr>
-    </tbody>
-</table>
-{% endif %}
+
+<div class="compare-page">
+
+    <div class="page-heading">
+        <h1>Pokémon Battle Arena</h1>
+        <p>Choose your Pokémon. Compare their strengths.</p>
+    </div>
+
+    <div class="search-card">
+        <form action="/compare" method="POST">
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <input type="text" name="pokemon1"
+                           class="form-control"
+                           placeholder="First Pokémon" required>
+                </div>
+
+                <div class="col-md-5">
+                    <input type="text" name="pokemon2"
+                           class="form-control"
+                           placeholder="Second Pokémon" required>
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit" class="btn compare-btn w-100">
+                        Compare
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    {% if result %}
+
+    <div class="pokemon-container">
+
+        <div class="pokemon-card">
+            <img src="{{ result.poke1img }}"
+                 alt="{{ result.pokemon1 }}">
+            <h3>{{ result.pokemon1|title }}</h3>
+            <span>Pokémon 1</span>
+        </div>
+
+        <div class="vs-divider">VS</div>
+
+        <div class="pokemon-card">
+            <img src="{{ result.poke2img }}"
+                 alt="{{ result.pokemon2 }}">
+            <h3>{{ result.pokemon2|title }}</h3>
+            <span>Pokémon 2</span>
+        </div>
+
+    </div>
+
+    <div class="stats-section">
+        <h2>Battle Statistics</h2>
+
+        <div class="table-responsive">
+            <table class="table comparison-table text-center">
+                <thead>
+                    <tr>
+                        <th>Stats</th>
+                        <th>{{ result.pokemon1|title }}</th>
+                        <th>{{ result.pokemon2|title }}</th>
+                        <th>Winner</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for stat, values in result.stats.items() %}
+                    <tr>
+                        <td>{{ stat|replace("-", " ")|title }}</td>
+                        <td>{{ values.value1 }}</td>
+                        <td>{{ values.value2 }}</td>
+                        <td>{{ values.winner|title }}</td>
+                    </tr>
+                    {% endfor %}
+
+                    <tr class="total-row">
+                        <th>Total</th>
+                        <td>{{ result.total1 }}</td>
+                        <td>{{ result.total2 }}</td>
+                        <td>{{ result.overall_winner|title }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% endif %}
+
+</div>
+
 {% endblock %}

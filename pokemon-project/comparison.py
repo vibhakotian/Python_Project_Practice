@@ -33,6 +33,9 @@ def compare_pokemon(data1,data2):
     else:
         result["overall_winner"] = "Tie"
 
+    result["poke1img"]=data1['sprites']['front_default']
+    result["poke2img"]=data2['sprites']['front_default']
+
             
     return result
     

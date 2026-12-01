@@ -16,6 +16,3 @@ def get_types(name):
     return [entry["type"]["name"] for entry in data["types"]]
      
         
-pokemon=get_pokemon("pikachuuuu")
-types=get_types('pikachu')
-print(types)

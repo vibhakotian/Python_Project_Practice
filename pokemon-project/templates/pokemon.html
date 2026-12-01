@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>{{ pokemon.name }}</h1>
+  <img src="{{ pokemon.sprites.front_default }}" alt="{{ pokemon.name }}">
+  <p>ID: {{ pokemon.id }}</p>
+  <p>Height: {{ pokemon.height/10 }}m</p>
+  <p>Type: 
+    {% for entry in pokemon.types %}
+    <span>{{entry.type.name}}</span>
+    {% endfor %}
+  </p>
+  <p>Abilities:
+    {% for entry in pokemon.abilities %}
+    <span>{{entry.ability.name}}</span>
+    {% endfor %}
+  </p>
+  <h3>Stats:</h3>
+  <ul>
+  {% for entry in pokemon.stats %}
+  
+    <li>{{entry.stat.name}} : {{entry.base_stat}}</li>
+  
+  {% endfor %}
+  </ul>
+  {% endblock %}
+ 
+

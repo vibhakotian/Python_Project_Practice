@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Compare Pokemon</h1>
+<form action="/compare" method="POST">
+    <input type="text" name="pokemon1" placeholder="First Pokemon" required>
+    <input type="text" name="pokemon2" placeholder="Second Pokemon" required>
+    <button type="submit"> Compare </button>
+</form>
+{% if result %}
+<h1>{{result.pokemon1}} vs {{result.pokemon2}}</h1>
+<table class="table table-bordered table-striped text-center">
+    <thead>
+    <tr> 
+        <th>
+            Stats
+        </th>
+        
+            <th>
+                {{result.pokemon1}}
+            </th>
+            <th>
+                {{result.pokemon2}}
+            </th>
+            <th>
+                Winner
+            </th>
+        
+    </tr>
+    </thead>
+    <tbody>
+    {% for stat,values in result.stats.items() %}
+    <tr>
+        <td>
+            
+            {{stat}}
+        </td>
+        <td>
+            {{values.value1}}
+        </td>
+        <td>
+            {{values.value2}}
+        </td>
+        <td>
+            {{values.winner}}
+        </td>
+    </tr>
+    {% endfor %}
+    <tr>
+        <th>
+            Total
+        </th>
+        <td>
+            {{result.total1}}
+        </td>
+        <td>
+            {{result.total2}}
+        </td>
+        <td>
+            {{result.overall_winner}}
+        </td>
+        
+    </tr>
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

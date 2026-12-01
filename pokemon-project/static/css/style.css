@@ -1,0 +1,184 @@
+
+/* General page */
+body {
+    background: #101827;
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.compare-page {
+    max-width: 1050px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+/* Heading */
+.page-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.page-heading h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.page-heading p {
+    color: #aab6c8;
+    margin-top: 10px;
+}
+
+/* Search form */
+.search-card {
+    background: #1c293b;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 40px;
+    border: 1px solid #34445b;
+}
+
+.form-control {
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid #52647d;
+}
+
+.compare-btn {
+    background: #f5c542;
+    color: #172033;
+    font-weight: 700;
+    border: none;
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.compare-btn:hover {
+    background: #e5ad19;
+    color: #172033;
+}
+
+/* Pokémon cards */
+.pokemon-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 45px;
+}
+
+.pokemon-card {
+    background: #1c293b;
+    border: 1px solid #34445b;
+    border-radius: 20px;
+    padding: 25px;
+    width: 280px;
+    text-align: center;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.pokemon-card img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+}
+
+.pokemon-card h3 {
+    font-weight: 700;
+    text-transform: capitalize;
+    margin-top: 10px;
+}
+
+.pokemon-card span {
+    color: #aab6c8;
+    font-size: 0.9rem;
+}
+
+.vs-divider {
+    background: #f5c542;
+    color: #172033;
+    font-weight: 900;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Statistics table */
+.stats-section {
+    background: #1c293b;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid #34445b;
+}
+
+.stats-section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.comparison-table {
+    color: #ffffff;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.comparison-table th {
+    background: #293b54;
+    color: #f5c542;
+    padding: 15px;
+}
+
+.comparison-table td {
+    background: #1c293b;
+    color: #ffffff;
+    padding: 14px;
+    border-color: #34445b;
+}
+
+.comparison-table .total-row th,
+.comparison-table .total-row td {
+    background: #293b54;
+    font-weight: 800;
+    border-color: #52647d;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .compare-page {
+        margin: 20px auto;
+        padding: 12px;
+    }
+
+    .page-heading h1 {
+        font-size: 1.8rem;
+    }
+
+    .pokemon-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .pokemon-card {
+        width: 100%;
+    }
+
+    .vs-divider {
+        width: 45px;
+        height: 45px;
+    }
+
+    .stats-section {
+        padding: 12px;
+    }
+}
